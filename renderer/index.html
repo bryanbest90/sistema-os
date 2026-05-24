@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Sistema OS</title>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- MENU LATERAL -->
+  <aside class="menu">
+
+    <h2>📋 Sistema OS</h2>
+
+    <button>Planejamento</button>
+    <button>🚚 Em Rua</button>
+    <button onclick="abrirFluxos()">
+        📦 Fluxos
+    </button>
+    <button>🔁 Reincidências</button>
+    <button>📜 Histórico</button>
+
+  </aside>
+
+  <!-- ÁREA PRINCIPAL -->
+  <main>
+
+    <!-- TOPO -->
+    <header>
+      <h1>Planejamento Operacional</h1>
+    </header>
+
+    <!-- AÇÕES -->
+    <div class="acoes">
+
+      <select id="equipeSelect">
+        <option value="">Selecionar equipe</option>
+
+        <option value="Equipe Alpha">
+          Equipe Alpha
+        </option>
+
+        <option value="Equipe Bravo">
+          Equipe Bravo
+        </option>
+
+        <option value="Equipe Charlie">
+          Equipe Charlie
+        </option>
+      </select>
+
+      <button id="btnEnviar">
+        Enviar para equipe
+      </button>
+
+    </div>
+
+    <!-- TABELA -->
+    <section class="tabela-area">
+
+      <table>
+
+        <thead>
+
+          <tr>
+            <th></th>
+            <th>OS</th>
+            <th>TSS</th>
+            <th>Endereço</th>
+            <th>Bairro</th>
+            <th>SF</th>
+            <th>AS</th>
+          </tr>
+
+        </thead>
+
+        <tbody id="tabelaOS"></tbody>
+
+      </table>
+
+    </section>
+
+  </main>
+
+  <script src="app.js"></script>
+
+</body>
+
+</html>
