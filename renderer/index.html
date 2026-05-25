@@ -2,6 +2,7 @@
 <html lang="pt-br">
 
 <head>
+<<<<<<< HEAD
 
   <meta charset="UTF-8">
 
@@ -9,20 +10,32 @@
     name="viewport"
     content="width=device-width, initial-scale=1.0"
   >
+=======
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+>>>>>>> 900094c3e97c19554ca4d6b7af914d8e848d18f7
 
   <title>Sistema OS</title>
 
   <link rel="stylesheet" href="style.css">
+<<<<<<< HEAD
 
+=======
+>>>>>>> 900094c3e97c19554ca4d6b7af914d8e848d18f7
 </head>
 
 <body>
 
+<<<<<<< HEAD
   <!-- MENU -->
+=======
+  <!-- MENU LATERAL -->
+>>>>>>> 900094c3e97c19554ca4d6b7af914d8e848d18f7
   <aside class="menu">
 
     <h2>📋 Sistema OS</h2>
 
+<<<<<<< HEAD
     <button onclick="renderPlanejamento()">
       📋 Planejamento
     </button>
@@ -126,6 +139,79 @@
   <script src="js/cadastroFornecedor.js"></script>
 
   <script src="js/app.js"></script>
+=======
+    <button>Planejamento</button>
+    <button>🚚 Em Rua</button>
+    <button onclick="abrirFluxos()">
+        📦 Fluxos
+    </button>
+    <button>🔁 Reincidências</button>
+    <button>📜 Histórico</button>
+
+  </aside>
+
+  <!-- ÁREA PRINCIPAL -->
+  <main>
+
+    <!-- TOPO -->
+    <header>
+      <h1>Planejamento Operacional</h1>
+    </header>
+
+    <!-- AÇÕES -->
+    <div class="acoes">
+
+      <select id="equipeSelect">
+        <option value="">Selecionar equipe</option>
+
+        <option value="Equipe Alpha">
+          Equipe Alpha
+        </option>
+
+        <option value="Equipe Bravo">
+          Equipe Bravo
+        </option>
+
+        <option value="Equipe Charlie">
+          Equipe Charlie
+        </option>
+      </select>
+
+      <button id="btnEnviar">
+        Enviar para equipe
+      </button>
+
+    </div>
+
+    <!-- TABELA -->
+    <section class="tabela-area">
+
+      <table>
+
+        <thead>
+
+          <tr>
+            <th></th>
+            <th>OS</th>
+            <th>TSS</th>
+            <th>Endereço</th>
+            <th>Bairro</th>
+            <th>SF</th>
+            <th>AS</th>
+          </tr>
+
+        </thead>
+
+        <tbody id="tabelaOS"></tbody>
+
+      </table>
+
+    </section>
+
+  </main>
+
+  <script src="app.js"></script>
+>>>>>>> 900094c3e97c19554ca4d6b7af914d8e848d18f7
 
 </body>
 
