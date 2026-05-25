@@ -26,8 +26,6 @@ async function renderPlanejamento() {
 
       </select>
 
-      </select>
-
       <button onclick="enviarEquipe()">
         Enviar para equipe
       </button>

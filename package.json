@@ -6,6 +6,7 @@
     "start": "electron ."
   },
   "dependencies": {
-    "electron": "^37.0.0"
+    "electron": "^37.0.0",
+    "xlsx": "^0.18.5"
   }
 }
