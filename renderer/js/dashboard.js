@@ -1,0 +1,60 @@
+async function renderDashboard() {
+
+  tituloPagina.innerText =
+    "📊 Dashboard Operacional";
+
+  const resposta =
+    await fetch(
+      `${URL_BASE}?acao=getDashboard`
+    );
+
+  const json =
+    await resposta.json();
+
+  conteudo.innerHTML = `
+
+    <div class="dashboard-grid">
+
+      <div class="card-dashboard">
+
+        <h2>🚚 Em Rua</h2>
+
+        <span>
+          ${json.emRua}
+        </span>
+
+      </div>
+
+      <div class="card-dashboard">
+
+        <h2>✅ Executadas Hoje</h2>
+
+        <span>
+          ${json.executadasHoje}
+        </span>
+
+      </div>
+
+      <div class="card-dashboard">
+
+        <h2>❌ Não Executadas</h2>
+
+        <span>
+          ${json.naoExecutadas}
+        </span>
+
+      </div>
+
+      <div class="card-dashboard">
+
+        <h2>📦 Fluxos Pendentes</h2>
+
+        <span>
+          ${json.fluxosPendentes}
+        </span>
+
+      </div>
+
+    </div>
+  `;
+}
