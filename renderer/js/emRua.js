@@ -77,6 +77,16 @@ async function renderEmRua() {
           ❌ Não executada
         </button>
 
+        <button
+          onclick="
+            solicitarMuseu(
+              ${os.linha}
+            )
+          "
+        >
+          📦 Solicitar Museu
+        </button>
+
       </td>
     `;
 
@@ -154,6 +164,43 @@ async function naoExecutada(linha) {
 
     alert(
       "OS devolvida ao planejamento"
+    );
+
+    renderEmRua();
+  }
+}
+
+// =====================================================
+// SOLICITAR MUSEU
+// =====================================================
+async function solicitarMuseu(linha) {
+
+  const resposta =
+    await fetch(URL_BASE, {
+
+      method: "POST",
+
+      headers: {
+        "Content-Type":
+          "application/json"
+      },
+
+      body: JSON.stringify({
+
+        acao:
+          "solicitarMuseu",
+
+        linha
+      })
+    });
+
+  const json =
+    await resposta.json();
+
+  if (json.sucesso) {
+
+    alert(
+      "Fluxo criado"
     );
 
     renderEmRua();
