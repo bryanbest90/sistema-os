@@ -1,7 +1,41 @@
+let listaFornecedores = [];
+
+
+// =====================================================
+// CARREGAR FORNECEDORES
+// =====================================================
+async function carregarFornecedores() {
+
+  const resposta =
+    await fetch(
+      `${URL_BASE}?acao=getFornecedores`
+    );
+
+  const json =
+    await resposta.json();
+
+  listaFornecedores =
+    json.dados || [];
+}
+
+
+// =====================================================
+// RENDER FLUXOS
+// =====================================================
 async function renderFluxos() {
 
   tituloPagina.innerText =
     "📦 Fluxos Especiais";
+
+  // =====================================
+  // FORNECEDORES
+  // =====================================
+
+  await carregarFornecedores();
+
+  // =====================================
+  // FLUXOS
+  // =====================================
 
   const resposta =
     await fetch(
@@ -12,6 +46,41 @@ async function renderFluxos() {
     await resposta.json();
 
   conteudo.innerHTML = `
+
+    <div
+      style="
+        display:flex;
+        gap:10px;
+        align-items:center;
+        margin-bottom:15px;
+      "
+    >
+
+      <select id="filtroFornecedor">
+
+        <option value="">
+          Todos fornecedores
+        </option>
+
+        ${listaFornecedores.map(f => `
+
+          <option value="${f.nome}">
+            ${f.nome}
+          </option>
+
+        `).join("")}
+
+      </select>
+
+      <button onclick="aplicarFiltroFornecedor()">
+        🔍 Filtrar
+      </button>
+
+      <button onclick="copiarCobrancaFornecedor()">
+        📋 Copiar cobrança WhatsApp
+      </button>
+
+    </div>
 
     <table>
 
@@ -36,12 +105,28 @@ async function renderFluxos() {
     </table>
   `;
 
+  window.todosFluxos =
+    json.dados || [];
+
+  renderTabelaFluxos(
+    window.todosFluxos
+  );
+}
+
+
+// =====================================================
+// RENDER TABELA
+// =====================================================
+function renderTabelaFluxos(fluxos) {
+
   const tabela =
     document.getElementById(
       "tabelaFluxos"
     );
 
-  json.dados.forEach(fluxo => {
+  tabela.innerHTML = "";
+
+  fluxos.forEach(fluxo => {
 
     const tr =
       document.createElement("tr");
@@ -56,7 +141,36 @@ async function renderFluxos() {
       </td>
 
       <td>
-        ${fluxo.fornecedor || ""}
+
+        <select
+          onchange="
+            alterarFornecedor(
+              ${fluxo.linha},
+              this.value
+            )
+          "
+        >
+
+          <option value="">
+            Selecionar
+          </option>
+
+          ${listaFornecedores.map(f => `
+
+            <option
+              value="${f.nome}"
+              ${f.nome === fluxo.fornecedor
+                ? "selected"
+                : ""
+              }
+            >
+              ${f.nome}
+            </option>
+
+          `).join("")}
+
+        </select>
+
       </td>
 
       <td>
@@ -117,6 +231,152 @@ async function renderFluxos() {
 
     tabela.appendChild(tr);
   });
+}
+
+
+// =====================================================
+// FILTRO FORNECEDOR
+// =====================================================
+function aplicarFiltroFornecedor() {
+
+  const fornecedor =
+    document
+      .getElementById(
+        "filtroFornecedor"
+      )
+      .value;
+
+  if (!fornecedor) {
+
+    renderTabelaFluxos(
+      window.todosFluxos
+    );
+
+    return;
+  }
+
+  const filtrados =
+    window.todosFluxos.filter(fluxo =>
+
+      fluxo.fornecedor ===
+      fornecedor
+    );
+
+  renderTabelaFluxos(
+    filtrados
+  );
+}
+
+
+// =====================================================
+// COPIAR COBRANÇA
+// =====================================================
+function copiarCobrancaFornecedor() {
+
+  const fornecedor =
+    document
+      .getElementById(
+        "filtroFornecedor"
+      )
+      .value;
+
+  if (!fornecedor) {
+
+    alert(
+      "Selecione um fornecedor"
+    );
+
+    return;
+  }
+
+  const fluxos =
+    window.todosFluxos.filter(fluxo =>
+
+      fluxo.fornecedor ===
+      fornecedor
+    );
+
+  if (!fluxos.length) {
+
+    alert(
+      "Nenhum fluxo encontrado"
+    );
+
+    return;
+  }
+
+  let texto =
+
+`Boa tarde.
+
+Segue relação de materiais pendentes:
+
+`;
+
+  fluxos.forEach(fluxo => {
+
+    texto +=
+
+`• OS ${fluxo.os} - ${fluxo.endereco}, ${fluxo.numero} - ${fluxo.medida} - QTD ${fluxo.qtd}
+`;
+  });
+
+  texto +=
+
+`
+Favor informar previsão de entrega.
+`;
+
+  navigator.clipboard.writeText(texto);
+
+  alert(
+    "Cobrança copiada"
+  );
+}
+
+
+// =====================================================
+// ALTERAR FORNECEDOR
+// =====================================================
+async function alterarFornecedor(
+  linha,
+  fornecedor
+) {
+
+  const resposta =
+    await fetch(URL_BASE, {
+
+      method: "POST",
+
+      headers: {
+        "Content-Type":
+          "application/json"
+      },
+
+      body: JSON.stringify({
+
+        acao:
+          "alterarFornecedor",
+
+        linha,
+
+        fornecedor
+      })
+    });
+
+  const json =
+    await resposta.json();
+
+  if (!json.sucesso) {
+
+    alert(
+      "Erro ao alterar fornecedor"
+    );
+
+    return;
+  }
+
+  renderFluxos();
 }
 
 
