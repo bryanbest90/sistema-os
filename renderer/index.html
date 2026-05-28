@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>Sistema OS</title>
+
+  <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+  <!-- MENU LATERAL -->
+  <aside class="menu">
+
+    <h2>📋 Sistema OS</h2>
+
+    <button onclick="renderPlanejamento()">
+      📋 Planejamento
+    </button>
+
+    <button onclick="renderEmRua()">
+      🚚 Em Rua
+    </button>
+
+    <button onclick="renderFluxos()">
+      📦 Fluxos
+    </button>
+
+    <button onclick="renderHistorico()">
+      📜 Histórico
+    </button>
+
+    <button onclick="renderDashboard()">
+      📊 Dashboard
+    </button>
+
+    <button onclick="renderImportador()">
+      📥 Importar
+    </button>
+
+    <h3>📁 Cadastro</h3>
+
+    <button onclick="renderCadastroEquipe()">
+      👷 Equipes
+    </button>
+
+    <button onclick="renderCadastroFornecedor()">
+      🏭 Fornecedores
+    </button>
+
+  </aside>
+
+  <!-- CONTEÚDO -->
+  <main>
+
+    <header>
+      <h1 id="tituloPagina">
+        📋 Planejamento Operacional
+      </h1>
+    </header>
+
+    <div id="conteudo"></div>
+
+  </main>
+
+  <!-- MODAL -->
+  <div
+    id="modalNovaOS"
+    class="modal hidden"
+  >
+
+    <div class="modal-content">
+
+      <h2>🔗 Vincular nova OS</h2>
+
+      <input
+        type="text"
+        id="inputNovaOS"
+        placeholder="Digite a nova OS"
+      >
+
+      <div class="modal-acoes">
+
+        <button onclick="confirmarNovaOS()">
+          Confirmar
+        </button>
+
+        <button onclick="fecharModal()">
+          Cancelar
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- JS -->
+  <script src="js/api.js"></script>
+  <script src="js/modal.js"></script>
+  <script src="js/planejamento.js"></script>
+  <script src="js/fluxos.js"></script>
+  <script src="js/emRua.js"></script>
+  <script src="js/historico.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script src="js/cadastroEquipe.js"></script>
+  <script src="js/cadastroFornecedor.js"></script>
+  <script src="js/importador.js"></script>
+  <script src="js/app.js"></script>
+
+</body>
+
+</html>
